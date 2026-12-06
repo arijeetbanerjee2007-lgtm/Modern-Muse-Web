@@ -1,11 +1,24 @@
-<div align="center">
+# Modern Musee — Contemporary Kitchen & Cafe
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Static React + Vite + Tailwind CSS website for **Modern Musee** (187-A, Rajguru Nagar Market, Ludhiana), configured for zero-config deployment to **GitHub Pages**.
 
-  <h1>Built with AI Studio</h2>
+## Deploying to GitHub Pages
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Push this repository to GitHub on the `main` branch.
+2. In your GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. The workflow in `.github/workflows/deploy.yml` automatically runs `npm ci`, `npm run build`, and deploys the `dist/` bundle.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Local Development
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+## Production Build Verification
+
+```bash
+npm run build
+npm run preview
+```

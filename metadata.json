@@ -1,0 +1,8 @@
+{
+  "name": "Modern Musee — Contemporary Kitchen & Cafe | Ludhiana",
+  "description": "Modern Musee in Rajguru Nagar, Ludhiana: North Indian tandoor, Indo-Chinese small plates, wood-fired continental fare, and specialty coffee in an intimate editorial dining space.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
