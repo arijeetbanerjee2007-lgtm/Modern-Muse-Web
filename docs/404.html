@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Musee — Redirecting</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var hash = '#home';
+        if (/\/about\/?$/i.test(path)) hash = '#about';
+        else if (/\/menu\/?$/i.test(path)) hash = '#menu';
+        else if (/\/contact\/?$/i.test(path)) hash = '#contact';
+        var base = path.replace(/\/(about|menu|contact)\/?$/i, '/');
+        if (!base.endsWith('/')) base += '/';
+        window.location.replace(window.location.origin + base + hash);
+      })();
+    </script>
+  </head>
+  <body style="background:#160007;color:#ECE2DC;font-family:Georgia,serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;text-align:center;">
+    <div>
+      <p style="font-size:1.5rem;margin-bottom:0.75rem;">Modern Musee</p>
+      <a href="./" style="color:#D7282F;font-size:0.95rem;">Return to Modern Musee</a>
+    </div>
+  </body>
+</html>

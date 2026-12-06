@@ -1,24 +1,19 @@
 # Modern Musee — Contemporary Kitchen & Cafe
 
-Static React + Vite + Tailwind CSS website for **Modern Musee** (187-A, Rajguru Nagar Market, Ludhiana), configured for zero-config deployment to **GitHub Pages**.
+Static React + Vite + Tailwind CSS website for **Modern Musee** (187-A, Rajguru Nagar Market, Ludhiana), ready to deploy on **GitHub Pages**.
 
 ## Deploying to GitHub Pages
 
-1. Push this repository to GitHub on the `main` branch.
-2. In your GitHub repository, open **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **GitHub Actions**.
-4. The workflow in `.github/workflows/deploy.yml` automatically runs `npm ci`, `npm run build`, and deploys the `dist/` bundle.
+Push this repository to GitHub on `main` (or `master`). Any of the three GitHub Pages source modes works out of the box:
 
-## Local Development
+- **Option 1 (Recommended — GitHub Actions):** In **Settings → Pages → Source**, choose **GitHub Actions**. `.github/workflows/deploy.yml` builds `dist/` and publishes automatically.
+- **Option 2 (Deploy from branch `/docs`):** In **Settings → Pages → Source**, choose **Deploy from a branch**, select `main` and `/docs`.
+- **Option 3 (Deploy from branch `/(root)`):** In **Settings → Pages → Source**, selecting `main` and `/(root)` automatically forwards to the compiled `./docs/` bundle.
+
+## Local Development & Build
 
 ```bash
 npm install
 npm run dev
-```
-
-## Production Build Verification
-
-```bash
 npm run build
-npm run preview
 ```
