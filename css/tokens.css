@@ -1,0 +1,31 @@
+:root {
+  /* Palette */
+  --color-oxblood: #160007;
+  --color-oxblood-deep: #0E0005;
+  --color-oxblood-surface: #241A19;
+  --color-oxblood-elevated: #29040B;
+  --color-alabaster: #ECE2DC;
+  --color-crimson: #D7282F;
+  --color-crimson-hover: #A94B51;
+  --color-crimson-soft: #DF7274;
+  --color-veg: #6EE7B7;
+  --color-taupe: #93898C;
+  --color-taupe-muted: #7A6E72;
+  --color-taupe-dark: #615257;
+
+  /* Hairlines & Overlays */
+  --hairline-light: rgba(236, 226, 220, 0.15);
+  --hairline-light-strong: rgba(236, 226, 220, 0.25);
+  --hairline-dark: rgba(22, 0, 7, 0.15);
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-max: 1360px;
+}

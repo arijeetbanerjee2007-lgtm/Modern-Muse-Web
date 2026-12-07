@@ -21,31 +21,746 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <script>
-      (function () {
-        if (
-          window.location.hostname.endsWith('github.io') &&
-          !window.location.pathname.includes('/docs/')
-        ) {
-          window.addEventListener('DOMContentLoaded', function () {
-            if (document.querySelector('script[src="/src/main.tsx"]')) {
-              var base = window.location.pathname.endsWith('/')
-                ? window.location.pathname
-                : window.location.pathname + '/';
-              window.location.replace(
-                base + 'docs/' + window.location.search + window.location.hash
-              );
-            }
-          });
-        }
-      })();
-    </script>
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
   </head>
-  <body
-    style="background-color:#160007;color:#ECE2DC;"
-    class="bg-[#160007] text-[#ECE2DC] antialiased selection:bg-[#D7282F] selection:text-[#ECE2DC]"
-  >
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="page-shell">
+    <!-- Subtle Geometric Line-Art Backdrop -->
+    <div class="geometric-backdrop" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+        <circle cx="140" cy="480" r="320" stroke="#ECE2DC" stroke-width="1" />
+        <path
+          d="M720 110C738 355 845 462 1090 480C845 498 738 605 720 850C702 605 595 498 350 480C595 462 702 355 720 110Z"
+          stroke="#ECE2DC"
+          stroke-width="1"
+        />
+        <polygon
+          points="1320,190 1370,310 1490,330 1400,420 1420,540 1320,480 1220,540 1240,420 1150,330 1270,310"
+          stroke="#ECE2DC"
+          stroke-width="1"
+        />
+      </svg>
+    </div>
+
+    <!-- Desktop Custom Editorial Cursor Ring -->
+    <div id="custom-cursor" class="custom-cursor" aria-hidden="true"></div>
+
+    <!-- Branded Editorial Intro Splash -->
+    <div
+      id="intro-splash"
+      class="intro-splash"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Modern Musee welcome"
+    >
+      <div class="intro-splash-spacer" aria-hidden="true"></div>
+
+      <div class="intro-splash-center animate-editorial-in">
+        <svg
+          width="74"
+          height="74"
+          viewBox="0 0 120 120"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <circle cx="60" cy="60" r="56" stroke="#D7282F" stroke-width="1.75" />
+          <circle cx="60" cy="60" r="49" stroke="#D7282F" stroke-width="0.75" stroke-dasharray="2 3" />
+          <path d="M39 84V52C39 40.402 48.402 31 60 31C71.598 31 81 40.402 81 52V84" stroke="#D7282F" stroke-width="1.75" />
+          <path d="M47 84V54C47 46.82 52.82 41 60 41C67.18 41 73 46.82 73 54V84" stroke="#D7282F" stroke-width="1.2" />
+          <path d="M60 48C61 54.5 64 57.5 70.5 58.5C64 59.5 61 62.5 60 69C59 62.5 56 59.5 49.5 58.5C56 57.5 59 54.5 60 48Z" fill="#D7282F" />
+          <line x1="33" y1="84" x2="87" y2="84" stroke="#D7282F" stroke-width="1.5" />
+          <text x="60" y="99" text-anchor="middle" fill="#D7282F" font-size="8.5" font-weight="600" letter-spacing="2.4" font-family="DM Sans, sans-serif">MUSEE</text>
+        </svg>
+
+        <h2 class="intro-splash-title">
+          Where modern craft <em class="italic-normal">meets timeless flavor.</em>
+        </h2>
+        <p class="intro-splash-sub">187-A Rajguru Nagar · Ludhiana</p>
+      </div>
+
+      <div class="animate-editorial-in">
+        <button type="button" id="skip-intro-btn" class="btn-editorial">
+          <span class="btn-circle">
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+          <span class="btn-editorial-label">Skip intro</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header id="site-header" class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link">
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 120 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <circle cx="60" cy="60" r="56" stroke="#D7282F" stroke-width="1.75" />
+            <circle cx="60" cy="60" r="49" stroke="#D7282F" stroke-width="0.75" stroke-dasharray="2 3" />
+            <path d="M39 84V52C39 40.402 48.402 31 60 31C71.598 31 81 40.402 81 52V84" stroke="#D7282F" stroke-width="1.75" />
+            <path d="M47 84V54C47 46.82 52.82 41 60 41C67.18 41 73 46.82 73 54V84" stroke="#D7282F" stroke-width="1.2" />
+            <path d="M60 48C61 54.5 64 57.5 70.5 58.5C64 59.5 61 62.5 60 69C59 62.5 56 59.5 49.5 58.5C56 57.5 59 54.5 60 48Z" fill="#D7282F" />
+            <line x1="33" y1="84" x2="87" y2="84" stroke="#D7282F" stroke-width="1.5" />
+            <text x="60" y="99" text-anchor="middle" fill="#D7282F" font-size="8.5" font-weight="600" letter-spacing="2.4" font-family="DM Sans, sans-serif">MUSEE</text>
+          </svg>
+          <span>Modern Musee</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="primary-nav">
+          <a href="index.html" class="link-editorial" data-active="true" aria-current="page">Home</a>
+          <a href="about.html" class="link-editorial">About</a>
+          <a href="menu.html" class="link-editorial">Menu</a>
+          <a href="contact.html" class="link-editorial">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn-reserve-header" data-open-reserve>Reserve Table</button>
+          <button
+            type="button"
+            id="nav-toggle"
+            class="nav-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer is-hidden">
+        <nav aria-label="Mobile navigation" class="mobile-nav">
+          <a href="index.html" class="mobile-nav-link" data-active="true" aria-current="page">Home</a>
+          <a href="about.html" class="mobile-nav-link">About</a>
+          <a href="menu.html" class="mobile-nav-link">Menu</a>
+          <a href="contact.html" class="mobile-nav-link">Contact</a>
+          <div class="mobile-drawer-cta-wrap">
+            <button type="button" class="btn-reserve-mobile" data-open-reserve>
+              Reserve a Table
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+      <!-- 1. Hero Section -->
+      <section class="hero">
+        <div class="hero-bg">
+          <img
+            src="./assets/images/hero_modern_musee_1796574915456.jpg"
+            alt="Evening ambiance inside Modern Musee restaurant in Rajguru Nagar, Ludhiana"
+            class="hero-bg-img"
+            data-resilient
+            data-fallback-title="Modern Musee"
+          />
+          <div class="hero-scrim-vertical" aria-hidden="true"></div>
+          <div class="hero-scrim-horizontal" aria-hidden="true"></div>
+        </div>
+
+        <div class="container hero-content-wrap">
+          <div class="hero-inner animate-editorial-in">
+            <div class="meta-line">
+              <span>187-A Rajguru Nagar, Ludhiana</span>
+              <span aria-hidden="true">·</span>
+              <span class="tabular-nums">Daily 11:00 AM – 11:00 PM</span>
+              <span aria-hidden="true">·</span>
+              <span class="tabular-nums">4.4★ Rated Kitchen &amp; Cafe</span>
+            </div>
+
+            <h1 class="hero-title">
+              Where modern craft <em class="italic-normal">meets timeless flavor.</em>
+            </h1>
+
+            <p class="hero-lead">
+              A contemporary bistro and cafe in Rajguru Nagar uniting charcoal tandoor classics,
+              crisp Indo-Chinese small plates, wood-fired continental fare, and single-origin brews.
+            </p>
+
+            <div class="hero-actions">
+              <a href="menu.html" class="btn-editorial">
+                <span class="btn-circle">
+                  <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+                <span class="btn-editorial-label">Explore the Menu</span>
+                <span class="btn-editorial-desc">
+                  <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+                  </svg>
+                  <span class="btn-editorial-desc-text">Kitchen &amp; Cafe</span>
+                </span>
+              </a>
+
+              <button type="button" class="btn-text-underline" data-open-reserve>
+                <span>Reserve a Table</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Philosophy & Dual Spirit Showcase -->
+      <section class="container philosophy-section">
+        <div class="philosophy-grid">
+          <div class="philosophy-main">
+            <div>
+              <div class="section-kicker">
+                <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+                </svg>
+                <span>Our Philosophy</span>
+              </div>
+              <h2 class="section-headline">
+                Bright by morning, <em class="italic-normal">candlelit by dusk.</em>
+              </h2>
+              <p class="body-muted">
+                Designed as a welcoming sanctuary in the heart of Rajguru Nagar Market, Modern
+                Musee shifts effortlessly from sun-drenched espresso afternoons to intimate evening
+                dinners centered around smoke, spice, and conversation.
+              </p>
+            </div>
+
+            <div class="philosophy-subgrid">
+              <div class="frame-card">
+                <img
+                  src="./assets/images/dish_tandoor_platter_1796574915418.jpg"
+                  alt="Charred Paneer Malai Tikka platter with mint chutney at Modern Musee"
+                  class="img-aspect-4-3"
+                  data-resilient
+                  data-fallback-title="Tandoor Platter"
+                />
+              </div>
+
+              <div class="philosophy-subcopy">
+                <span class="caption-muted">
+                  Signature Charcoal Craft · ₹1,000 for two (approx.)
+                </span>
+                <p class="serif-quote-lead">
+                  From clay-oven malai tikka to slow-simmered ragù, every plate is cooked to order.
+                </p>
+                <a href="about.html" class="btn-editorial">
+                  <span class="btn-circle">
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </span>
+                  <span class="btn-editorial-label">Read Our Story</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="philosophy-aside">
+            <div class="daylight-card">
+              <img
+                src="./assets/images/ambiance_daylight_lounge_1796574918322.jpg"
+                alt="Sunlit daytime seating corner at Modern Musee Ludhiana"
+                data-resilient
+                data-fallback-title="Daylight Lounge"
+              />
+              <div class="daylight-caption">
+                <span class="daylight-caption-kicker">Daylight Lounge</span>
+                <span class="daylight-caption-title">187-A Rajguru Nagar Market</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Menu of the Day Horizontal Pillars -->
+      <section class="menu-day-section">
+        <div class="container">
+          <div class="menu-day-header">
+            <div class="menu-day-title-col">
+              <h2 class="menu-day-heading">
+                <em class="italic-normal" style="display:block;">Menu</em>
+                <span style="display:block;">of the Day</span>
+              </h2>
+              <div class="menu-day-subline">
+                <span>Explore all dishes</span>
+                <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+                </svg>
+                <span class="menu-day-subline-italic">Freshly prepared daily</span>
+              </div>
+            </div>
+
+            <div class="menu-day-desc-col">
+              <span class="circle-arrow-down" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14" />
+                  <path d="m19 12-7 7-7-7" />
+                </svg>
+              </span>
+              <p class="menu-day-desc-copy">
+                Let yourself be guided through four distinct kitchens under one roof—crafted for
+                leisurely lunches and vibrant Ludhiana nights.
+              </p>
+            </div>
+          </div>
+
+          <div class="pillar-list">
+            <a href="menu.html?category=tandoor-indian" class="pillar-row">
+              <div class="pillar-row-grid">
+                <div class="pillar-title-col">
+                  <span class="pillar-index tabular-nums">01</span>
+                  <h3 class="pillar-title">Tandoor &amp; North Indian</h3>
+                </div>
+                <div class="pillar-thumb-col">
+                  <div class="pillar-thumb-wrap">
+                    <img
+                      src="./assets/images/dish_tandoor_platter_1796574915418.jpg"
+                      alt="Tandoor &amp; North Indian"
+                      class="pillar-thumb"
+                      data-resilient
+                      data-fallback-title="Tandoor"
+                    />
+                  </div>
+                </div>
+                <div class="pillar-cta-col">
+                  <span class="btn-editorial" style="font-size:0.875rem;">
+                    <span class="btn-circle">
+                      <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </span>
+                    <span class="btn-editorial-label">Discover</span>
+                    <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+                    </svg>
+                    <span class="pillar-dish-name">Paneer Malai Tikka</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <a href="menu.html?category=indo-chinese" class="pillar-row">
+              <div class="pillar-row-grid">
+                <div class="pillar-title-col">
+                  <span class="pillar-index tabular-nums">02</span>
+                  <h3 class="pillar-title">Indo-Chinese &amp; Small Plates</h3>
+                </div>
+                <div class="pillar-thumb-col">
+                  <div class="pillar-thumb-wrap">
+                    <img
+                      src="./assets/images/dish_gyoza_wok_1796574918069.jpg"
+                      alt="Indo-Chinese &amp; Small Plates"
+                      class="pillar-thumb"
+                      data-resilient
+                      data-fallback-title="Indo-Chinese"
+                    />
+                  </div>
+                </div>
+                <div class="pillar-cta-col">
+                  <span class="btn-editorial" style="font-size:0.875rem;">
+                    <span class="btn-circle">
+                      <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </span>
+                    <span class="btn-editorial-label">Discover</span>
+                    <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+                    </svg>
+                    <span class="pillar-dish-name">Pan-Seared Crispy Gyoza</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <a href="menu.html?category=continental" class="pillar-row">
+              <div class="pillar-row-grid">
+                <div class="pillar-title-col">
+                  <span class="pillar-index tabular-nums">03</span>
+                  <h3 class="pillar-title">Continental &amp; Wood-Fired</h3>
+                </div>
+                <div class="pillar-thumb-col">
+                  <div class="pillar-thumb-wrap">
+                    <img
+                      src="./assets/images/dish_pasta_pizza_1796574915870.jpg"
+                      alt="Continental &amp; Wood-Fired"
+                      class="pillar-thumb"
+                      data-resilient
+                      data-fallback-title="Continental"
+                    />
+                  </div>
+                </div>
+                <div class="pillar-cta-col">
+                  <span class="btn-editorial" style="font-size:0.875rem;">
+                    <span class="btn-circle">
+                      <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </span>
+                    <span class="btn-editorial-label">Discover</span>
+                    <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+                    </svg>
+                    <span class="pillar-dish-name">Spaghetti Bolognese &amp; Margherita</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <a href="menu.html?category=cafe-desserts" class="pillar-row">
+              <div class="pillar-row-grid">
+                <div class="pillar-title-col">
+                  <span class="pillar-index tabular-nums">04</span>
+                  <h3 class="pillar-title">Specialty Coffee &amp; Desserts</h3>
+                </div>
+                <div class="pillar-thumb-col">
+                  <div class="pillar-thumb-wrap">
+                    <img
+                      src="./assets/images/cafe_coffee_dessert_1796574917219.jpg"
+                      alt="Specialty Coffee &amp; Desserts"
+                      class="pillar-thumb"
+                      data-resilient
+                      data-fallback-title="Cafe &amp; Desserts"
+                    />
+                  </div>
+                </div>
+                <div class="pillar-cta-col">
+                  <span class="btn-editorial" style="font-size:0.875rem;">
+                    <span class="btn-circle">
+                      <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </span>
+                    <span class="btn-editorial-label">Discover</span>
+                    <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+                    </svg>
+                    <span class="pillar-dish-name">Iced Espresso &amp; Ganache Tart</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Alternating Light Alabaster Band -->
+      <section class="alabaster-section">
+        <div class="container">
+          <div class="alabaster-header">
+            <div class="alabaster-head-left">
+              <div class="section-kicker section-kicker--dark">
+                <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+                </svg>
+                <span>At the Table &amp; On Instagram</span>
+              </div>
+              <h2 class="alabaster-heading">
+                Plates worth lingering over, <em class="italic-normal">shared every evening.</em>
+              </h2>
+            </div>
+
+            <div class="alabaster-head-right">
+              <div class="rating-row">
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span class="tabular-nums">4.4 / 5 Rating · 480+ local reviews</span>
+              </div>
+              <a href="menu.html" class="btn-editorial btn-editorial--light">
+                <span class="btn-circle">
+                  <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+                <span class="btn-editorial-label">View Full Menu</span>
+                <span class="btn-editorial-desc">
+                  <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+                  </svg>
+                  <span class="btn-editorial-desc-text">17+ Curated Dishes</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="gallery-grid">
+            <a href="menu.html?category=continental" class="gallery-card">
+              <div class="gallery-card-media">
+                <img
+                  src="./assets/images/dish_pasta_pizza_1796574915870.jpg"
+                  alt="Spaghetti Bolognese &amp; Blistered Margherita"
+                  class="img-aspect-4-3"
+                  data-resilient
+                  data-fallback-title="Continental"
+                />
+              </div>
+              <span class="gallery-card-kicker">Continental · Wood-Fired</span>
+              <h3 class="gallery-card-title">Spaghetti Bolognese &amp; Blistered Margherita</h3>
+            </a>
+
+            <a href="menu.html?category=indo-chinese" class="gallery-card">
+              <div class="gallery-card-media">
+                <img
+                  src="./assets/images/dish_gyoza_wok_1796574918069.jpg"
+                  alt="Pan-Seared Crispy Gyoza &amp; Glazed Wings"
+                  class="img-aspect-4-3"
+                  data-resilient
+                  data-fallback-title="Small Plates"
+                />
+              </div>
+              <span class="gallery-card-kicker">Small Plates · High-Flame Wok</span>
+              <h3 class="gallery-card-title">Pan-Seared Crispy Gyoza &amp; Glazed Wings</h3>
+            </a>
+
+            <a href="menu.html?category=cafe-desserts" class="gallery-card">
+              <div class="gallery-card-media">
+                <img
+                  src="./assets/images/cafe_coffee_dessert_1796574917219.jpg"
+                  alt="Layered Iced Espresso &amp; Dark Ganache Tart"
+                  class="img-aspect-4-3"
+                  data-resilient
+                  data-fallback-title="Cafe Bar"
+                />
+              </div>
+              <span class="gallery-card-kicker">Cafe Bar · Desserts</span>
+              <h3 class="gallery-card-title">Layered Iced Espresso &amp; Dark Ganache Tart</h3>
+            </a>
+          </div>
+
+          <div class="testimonials-band">
+            <blockquote class="testimonial-card">
+              <p class="testimonial-quote">
+                “Warm lighting, unhurried hospitality, and the finest Paneer Malai Tikka and wood-fired pizza in Rajguru Nagar.”
+              </p>
+              <footer class="testimonial-author">
+                <strong>Simranjeet Kaur</strong> · Evening Dinner Guest · Ludhiana
+              </footer>
+            </blockquote>
+
+            <blockquote class="testimonial-card">
+              <p class="testimonial-quote">
+                “Our go-to afternoon coffee and gyoza spot. Daylight pours through the windows by day, and by dusk it transforms into an intimate bistro.”
+              </p>
+              <footer class="testimonial-author">
+                <strong>Raghav Malhotra</strong> · Regular Patron · Sarabha Nagar
+              </footer>
+            </blockquote>
+
+            <blockquote class="testimonial-card">
+              <p class="testimonial-quote">
+                “Every plate arrives piping hot—from Spaghetti Bolognese to Rara Chicken—with attentive staff who genuinely care about pacing.”
+              </p>
+              <footer class="testimonial-author">
+                <strong>Dr. Harpreet Gill</strong> · Family Table · Ludhiana
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-lead-in">
+        <svg
+          width="64"
+          height="64"
+          viewBox="0 0 120 120"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <circle cx="60" cy="60" r="56" stroke="#D7282F" stroke-width="1.75" />
+          <circle cx="60" cy="60" r="49" stroke="#D7282F" stroke-width="0.75" stroke-dasharray="2 3" />
+          <path d="M39 84V52C39 40.402 48.402 31 60 31C71.598 31 81 40.402 81 52V84" stroke="#D7282F" stroke-width="1.75" />
+          <path d="M47 84V54C47 46.82 52.82 41 60 41C67.18 41 73 46.82 73 54V84" stroke="#D7282F" stroke-width="1.2" />
+          <path d="M60 48C61 54.5 64 57.5 70.5 58.5C64 59.5 61 62.5 60 69C59 62.5 56 59.5 49.5 58.5C56 57.5 59 54.5 60 48Z" fill="#D7282F" />
+          <line x1="33" y1="84" x2="87" y2="84" stroke="#D7282F" stroke-width="1.5" />
+          <text x="60" y="99" text-anchor="middle" fill="#D7282F" font-size="8.5" font-weight="600" letter-spacing="2.4" font-family="DM Sans, sans-serif">MUSEE</text>
+        </svg>
+
+        <svg class="four-point-star star-md footer-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+        </svg>
+
+        <p class="footer-lead-copy">
+          Why wait?<br />Request your table at Rajguru Nagar now
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="footer-marquee-btn"
+        aria-label="Reserve your table at Modern Musee"
+        data-open-reserve
+      >
+        <div class="animate-marquee-slow">
+          <span class="marquee-chunk">
+            <span>Reserve Your Table</span>
+            <em class="italic-normal">Reserve Your Table</em>
+          </span>
+          <span class="marquee-chunk">
+            <span>Reserve Your Table</span>
+            <em class="italic-normal">Reserve Your Table</em>
+          </span>
+          <span class="marquee-chunk">
+            <span>Reserve Your Table</span>
+            <em class="italic-normal">Reserve Your Table</em>
+          </span>
+          <span class="marquee-chunk">
+            <span>Reserve Your Table</span>
+            <em class="italic-normal">Reserve Your Table</em>
+          </span>
+        </div>
+      </button>
+
+      <div class="footer-hours-grid">
+        <div class="footer-hours-cell">Monday to Sunday</div>
+        <div class="footer-hours-cell tabular-nums">11:00 AM – 11:00 PM</div>
+      </div>
+
+      <div class="footer-contact-grid">
+        <div class="footer-contact-cell">
+          <strong class="footer-cell-title">Address</strong>
+          <address class="footer-cell-muted">
+            187-A, Rajguru Nagar Market<br />Ludhiana, Punjab 141012
+          </address>
+        </div>
+
+        <div class="footer-contact-cell">
+          <strong class="footer-cell-title">Phone</strong>
+          <a href="tel:+916239713559" class="footer-phone-link tabular-nums">+91 62397 13559</a>
+        </div>
+
+        <div class="footer-contact-cell">
+          <strong class="footer-cell-title">Reservations &amp; Mail</strong>
+          <a href="contact.html" class="footer-cell-muted">reservations@modernmusee.in</a>
+        </div>
+      </div>
+
+      <div class="footer-social-band">
+        <div class="container footer-social-inner">
+          <a
+            href="https://www.instagram.com/explore/tags/modernmusee/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-editorial"
+          >
+            <span class="btn-circle">
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+            <span class="btn-editorial-label">Join Modern Musee on Instagram</span>
+            <span class="btn-editorial-desc">
+              <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+              </svg>
+              <span class="btn-editorial-desc-text">@modernmuseeludhiana</span>
+            </span>
+          </a>
+
+          <div class="footer-discover">
+            <span>Discover</span>
+            <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+            </svg>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Modern+Musee+187-A+Rajguru+Nagar+Market+Ludhiana+Punjab+141012"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-discover-link"
+            >
+              Rajguru Nagar Market
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-grid">
+        <div class="footer-legal-cell">© 2026 Modern Musee — Ludhiana, Punjab</div>
+        <div class="footer-legal-cell footer-legal-links">
+          <button type="button" class="footer-legal-btn" data-policy-open="privacy">Privacy</button>
+          <span aria-hidden="true">–</span>
+          <button type="button" class="footer-legal-btn" data-policy-open="terms">Dining Terms</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Reservation Modal -->
+    <div
+      id="reservation-modal"
+      class="modal-backdrop is-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Reserve a table at Modern Musee"
+    >
+      <div class="modal-dialog">
+        <button
+          type="button"
+          class="modal-close-circle"
+          aria-label="Close reservation modal"
+          data-close-reserve
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <div class="section-kicker" style="margin-bottom: 0.75rem;">
+          <svg class="four-point-star star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
+          </svg>
+          <span>Modern Musee · Rajguru Nagar</span>
+        </div>
+
+        <h2 class="modal-title">Reserve Your <em class="italic-normal">Table</em></h2>
+        <div id="reservation-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Privacy & Terms Modal -->
+    <div
+      id="policy-modal"
+      class="modal-backdrop is-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Privacy Policy"
+    >
+      <div class="modal-dialog modal-dialog--sm">
+        <h3 id="policy-modal-title" class="policy-title">Guest Privacy</h3>
+        <p id="policy-modal-body" class="policy-body"></p>
+        <div class="policy-footer">
+          <button type="button" class="btn-pill-close" data-close-policy>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/shared.js"></script>
   </body>
 </html>

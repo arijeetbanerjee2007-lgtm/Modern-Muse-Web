@@ -1,35 +1,3 @@
-export type MenuCategoryId =
-  | 'all'
-  | 'tandoor-indian'
-  | 'indo-chinese'
-  | 'continental'
-  | 'cafe-desserts';
-
-export type DietaryFilter = 'all' | 'veg' | 'non-veg';
-
-export interface MenuItem {
-  id: string;
-  name: string;
-  category: Exclude<MenuCategoryId, 'all'>;
-  categoryLabel: string;
-  dietary: 'veg' | 'non-veg';
-  priceInr: number;
-  description: string;
-  signature?: boolean;
-  image?: string;
-}
-
-export interface CulinaryPillar {
-  id: Exclude<MenuCategoryId, 'all'>;
-  index: string;
-  title: string;
-  italicLead: string;
-  subtitle: string;
-  description: string;
-  image: string;
-  featuredDish: string;
-}
-
 export const BUSINESS_INFO = {
   name: 'Modern Musee',
   tagline: 'Where modern craft meets timeless flavor.',
@@ -49,18 +17,18 @@ export const BUSINESS_INFO = {
   ratingCount: '480+ local reviews',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Modern+Musee+187-A+Rajguru+Nagar+Market+Ludhiana+Punjab+141012',
-} as const;
+};
 
 export const IMAGES = {
-  hero: './src/assets/images/hero_modern_musee_1796574915456.jpg',
-  tandoor: './src/assets/images/dish_tandoor_platter_1796574915418.jpg',
-  continental: './src/assets/images/dish_pasta_pizza_1796574915870.jpg',
-  indoChinese: './src/assets/images/dish_gyoza_wok_1796574918069.jpg',
-  cafe: './src/assets/images/cafe_coffee_dessert_1796574917219.jpg',
-  ambiance: './src/assets/images/ambiance_daylight_lounge_1796574918322.jpg',
-} as const;
+  hero: './assets/images/hero_modern_musee_1796574915456.jpg',
+  tandoor: './assets/images/dish_tandoor_platter_1796574915418.jpg',
+  continental: './assets/images/dish_pasta_pizza_1796574915870.jpg',
+  indoChinese: './assets/images/dish_gyoza_wok_1796574918069.jpg',
+  cafe: './assets/images/cafe_coffee_dessert_1796574917219.jpg',
+  ambiance: './assets/images/ambiance_daylight_lounge_1796574918322.jpg',
+};
 
-export const CULINARY_PILLARS: CulinaryPillar[] = [
+export const CULINARY_PILLARS = [
   {
     id: 'tandoor-indian',
     index: '01',
@@ -107,7 +75,7 @@ export const CULINARY_PILLARS: CulinaryPillar[] = [
   },
 ];
 
-export const MENU_ITEMS: MenuItem[] = [
+export const MENU_ITEMS = [
   // Tandoor & North Indian
   {
     id: 'paneer-malai-tikka',
@@ -323,3 +291,15 @@ export const GUEST_TESTIMONIALS = [
     context: 'Family Table · Ludhiana',
   },
 ];
+
+export const TIME_SLOTS = [
+  '12:00 PM',
+  '1:30 PM',
+  '3:30 PM',
+  '5:30 PM',
+  '7:30 PM',
+  '8:30 PM',
+  '9:30 PM',
+];
+
+export const SEATING_OPTIONS = ['Indoor Cafe', 'Evening Booth', 'Family Table'];
